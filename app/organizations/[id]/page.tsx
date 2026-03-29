@@ -1,8 +1,10 @@
+import { redirect } from "next/navigation";
 import { notFound } from "next/navigation";
 import { AccessGate } from "@/components/access-gate";
 import { PageHeader } from "@/components/page-header";
 import { StatusPill } from "@/components/status-pill";
 import { getOrganization } from "@/lib/admin-service";
+import { getAdminIdentity, hasOrgAccess } from "@/lib/auth";
 
 export default async function OrganizationDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -10,6 +12,12 @@ export default async function OrganizationDetailPage({ params }: { params: Promi
 
   if (!org) {
     notFound();
+  }
+
+  const identity = await getAdminIdentity();
+
+  if (identity && !hasOrgAccess(identity, org.id) && !identity.roles.includes("platform_super_admin")) {
+    redirect("/unauthorized");
   }
 
   return (

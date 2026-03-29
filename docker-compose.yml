@@ -1,0 +1,48 @@
+services:
+  lem-admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lem-one/lem-admin:latest
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://127.0.0.1:3000}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-replace-with-strong-secret}
+      KEYCLOAK_ISSUER_URL: ${KEYCLOAK_ISSUER_URL:-}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-lem-admin}
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:-}
+      LEMSVC_API_BASE_URL: ${LEMSVC_API_BASE_URL:-http://lem-api:3000}
+      LEMSVC_PLATFORM_BASE_URL: ${LEMSVC_PLATFORM_BASE_URL:-}
+      LEMSVC_WORKFLOW_BASE_URL: ${LEMSVC_WORKFLOW_BASE_URL:-http://lem-workflow:3011}
+      LEMSVC_THINKING_BASE_URL: ${LEMSVC_THINKING_BASE_URL:-http://lem-thinking:3010}
+      LEMSVC_COLLAB_BASE_URL: ${LEMSVC_COLLAB_BASE_URL:-}
+      LEMSVC_APP_BASE_URL: ${LEMSVC_APP_BASE_URL:-}
+      LEMSVC_HAYSTACK_BASE_URL: ${LEMSVC_HAYSTACK_BASE_URL:-}
+      LEMSVC_QDRANT_BASE_URL: ${LEMSVC_QDRANT_BASE_URL:-}
+      LEMSVC_KEYCLOAK_ADMIN_BASE_URL: ${LEMSVC_KEYCLOAK_ADMIN_BASE_URL:-}
+      LEMSVC_MOCK_MODE: ${LEMSVC_MOCK_MODE:-false}
+    ports:
+      - "${LEM_ADMIN_BIND_HOST:-127.0.0.1}:${LEM_ADMIN_BIND_PORT:-3000}:3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/login').then((response)=>process.exit(response.ok?0:1)).catch(()=>process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - lem-internal
+
+networks:
+  lem-internal:
+    name: ${LEM_DOCKER_NETWORK:-lem-internal}

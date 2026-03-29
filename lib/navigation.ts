@@ -82,6 +82,13 @@ export const navigation: NavItem[] = [
     roles: ["platform_super_admin", "support_admin", "ai_governance_admin", "technical_operations_admin"]
   },
   {
+    id: "learning-datasets",
+    label: "Learning Datasets",
+    href: "/learning-datasets",
+    description: "Curated snippet and template datasets, indexing state, sync health, and usage readiness",
+    roles: ["platform_super_admin", "support_admin", "ai_governance_admin", "technical_operations_admin", "analytics_product_admin"]
+  },
+  {
     id: "workflows",
     label: "Workflows",
     href: "/workflows",

@@ -35,6 +35,7 @@ export const routeRoleMap: Record<AppModuleId, AdminRole[]> = {
   haystack: ["platform_super_admin", "ai_governance_admin", "technical_operations_admin", "support_admin"],
   qdrant: ["platform_super_admin", "technical_operations_admin", "ai_governance_admin"],
   sources: ["platform_super_admin", "support_admin", "ai_governance_admin", "technical_operations_admin"],
+  "learning-datasets": ["platform_super_admin", "support_admin", "ai_governance_admin", "technical_operations_admin", "analytics_product_admin"],
   workflows: ["platform_super_admin", "support_admin", "technical_operations_admin", "ai_governance_admin"],
   audit: ["platform_super_admin", "support_admin", "ai_governance_admin", "finance_billing_admin"],
   billing: ["platform_super_admin", "finance_billing_admin"],

@@ -1,4 +1,5 @@
 import { AdminIdentity } from "@/lib/types";
+import { LogoutLink } from "@/components/logout-link";
 
 interface TopbarProps {
   identity: AdminIdentity;
@@ -17,6 +18,7 @@ export function Topbar({ identity }: TopbarProps) {
           <strong>{identity.displayName}</strong>
           <span>{identity.email}</span>
         </div>
+        <LogoutLink />
       </div>
     </header>
   );

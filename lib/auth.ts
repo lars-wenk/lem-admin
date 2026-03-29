@@ -1,3 +1,5 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/auth";
 import { AdminIdentity, AdminRole } from "@/lib/types";
 
 const mockIdentity: AdminIdentity = {
@@ -8,15 +10,24 @@ const mockIdentity: AdminIdentity = {
   orgScopes: ["org_acme", "org_northstar", "org_solace"]
 };
 
-export async function getAdminIdentity(): Promise<AdminIdentity> {
+export async function getAdminIdentity(): Promise<AdminIdentity | null> {
   if (process.env.LEMSVC_MOCK_MODE === "true") {
     return mockIdentity;
   }
 
-  // Placeholder for real Keycloak-backed session resolution.
-  // In production, this reads the OIDC session, refreshes tokens server-side,
-  // and maps Keycloak realm/client roles into the internal admin identity.
-  return mockIdentity;
+  const session = await getServerSession(authOptions);
+
+  if (!session?.user) {
+    return null;
+  }
+
+  return {
+    id: session.user.id,
+    email: session.user.email ?? "",
+    displayName: session.user.name ?? session.user.email ?? "Unknown admin",
+    roles: session.user.roles as AdminRole[],
+    orgScopes: session.user.orgScopes
+  };
 }
 
 export function hasRole(identity: AdminIdentity, roles: AdminRole[]): boolean {

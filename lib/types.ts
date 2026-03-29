@@ -24,7 +24,8 @@ export type AppModuleId =
   | "audit"
   | "billing"
   | "settings"
-  | "support";
+  | "support"
+  | "learning-datasets";
 
 export interface NavItem {
   id: AppModuleId;
@@ -133,4 +134,56 @@ export interface OverviewPayload {
   alerts: AlertItem[];
   services: ServiceHealthRecord[];
   organizations: OrganizationRecord[];
+}
+
+export interface LearningDatasetAdminRecord {
+  id: string;
+  title: string;
+  type: "snippet" | "template";
+  scope: "org_private" | "org_shared" | "platform_curated";
+  status: string;
+  syncStatus: string;
+  category: string | null;
+  subcategory: string | null;
+  sourceCanvasId: string;
+  sourceBoardId: string | null;
+  sourceOrgId: string;
+  sourceElementCount: number;
+  updatedAt: string;
+}
+
+
+export interface LearningDatasetAdminDetailRecord extends LearningDatasetAdminRecord {
+  description: string | null;
+  semanticKeywords: string[];
+  semanticSummary: string | null;
+  templateFlags: Record<string, boolean>;
+  createdBy: string;
+  createdAt: string;
+  deletedAt: string | null;
+  currentVersionId: string;
+  currentVersionNumber: number;
+  versionCount: number;
+  contentHash: string;
+  structureHash: string;
+  metadataHash: string;
+  driftStatus: "none" | "stale" | "orphaned_source";
+  lastCheckedAt: string | null;
+  lastSyncedAt: string | null;
+  syncJobId: string | null;
+  lastError: string | null;
+  sourceElementIds: string[];
+  lastIndexedVersionId: string | null;
+  lastIndexedChunkCount: number | null;
+  lastIndexedPointCount: number | null;
+  lastIndexedResourceType: string | null;
+  lastSuccessfulIndexJobId: string | null;
+  retrievedCount: number;
+  suggestedCount: number;
+  shownCount: number;
+  appliedCount: number;
+  dismissedCount: number;
+  referencedInOutputCount: number;
+  lastRetrievedAt: string | null;
+  totalUsageEvents: number;
 }

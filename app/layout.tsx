@@ -15,13 +15,17 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en">
       <body>
-        <div className="app-shell">
-          <Sidebar identity={identity} />
-          <main className="content">
-            <Topbar identity={identity} />
-            {children}
-          </main>
-        </div>
+        {identity ? (
+          <div className="app-shell">
+            <Sidebar identity={identity} />
+            <main className="content">
+              <Topbar identity={identity} />
+              {children}
+            </main>
+          </div>
+        ) : (
+          children
+        )}
       </body>
     </html>
   );
