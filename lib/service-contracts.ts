@@ -234,12 +234,6 @@ export interface LemApiAdminOverviewResponse {
   }>;
 }
 
-export const LEM_PLATFORM_PATHS = {
-  session: "/v1/session",
-  organizations: "/v1/organizations",
-  organizationTeams: (organizationId: string) => `/v1/organizations/${organizationId}/teams`
-} as const;
-
 export const LEM_THINKING_PATHS = {
   adminQualitySummary: (params?: { organizationId?: string; windowDays?: number; limit?: number }) => {
     const query = new URLSearchParams();

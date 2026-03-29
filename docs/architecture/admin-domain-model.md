@@ -60,7 +60,7 @@ Relationships:
 
 Source of truth:
 
-- `lem-platform`
+- `lem-api`
 
 ### PlatformUser
 

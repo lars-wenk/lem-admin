@@ -100,7 +100,6 @@ export const mockServices: ServiceHealthRecord[] = [
   { id: "lem-api", name: "lem-api", domain: "core api", status: "healthy", uptime: "99.99%", latencyMs: 96, errorRate: "0.09%", version: "2026.03.25-1" },
   { id: "lem-thinking", name: "lem-thinking", domain: "ai runtime", status: "degraded", uptime: "99.24%", latencyMs: 442, errorRate: "1.92%", version: "2026.03.23-4" },
   { id: "lem-workflow", name: "lem-workflow", domain: "automation", status: "healthy", uptime: "99.93%", latencyMs: 138, errorRate: "0.33%", version: "2026.03.20-5" },
-  { id: "lem-platform", name: "lem-platform", domain: "shared services", status: "healthy", uptime: "99.95%", latencyMs: 118, errorRate: "0.12%", version: "2026.03.24-3" },
   { id: "lem-collab", name: "lem-collab", domain: "realtime", status: "healthy", uptime: "99.91%", latencyMs: 74, errorRate: "0.27%", version: "2026.03.22-7" },
   { id: "keycloak", name: "Keycloak", domain: "identity", status: "healthy", uptime: "99.99%", latencyMs: 64, errorRate: "0.03%", version: "26.1.2" },
   { id: "haystack", name: "Haystack", domain: "retrieval", status: "degraded", uptime: "98.70%", latencyMs: 526, errorRate: "2.80%", version: "2026.03.18-2" },

@@ -8,7 +8,6 @@
 - `lem-api`
 - `lem-thinking`
 - `lem-workflow`
-- `lem-platform`
 - `lem-collab`
 
 Its primary operating personas are:
@@ -248,8 +247,7 @@ The key design principle is not to centralize all business logic inside `lem-adm
 
 Recommended ownership:
 
-- `lem-platform`: organization metadata, feature flags, shared entitlements
-- `lem-api`: user-domain activity, core product entities, usage events
+- `lem-api`: organization metadata, feature flags, user-domain activity, core product entities, usage events
 - `lem-thinking`: AI requests, prompt execution metadata, agent traces, feedback
 - `lem-workflow`: workflow runs, queues, automation events, retries
 - `lem-collab`: realtime and collaboration health/activity
@@ -282,8 +280,7 @@ Do not:
 ### 7.1 Integration areas
 
 - Auth/session integration with Keycloak
-- Organization and feature management from `lem-platform`
-- User and activity data from `lem-api`
+- Organization, feature, user, and activity data from `lem-api`
 - AI quality, prompts, agents, token usage from `lem-thinking`
 - Workflow and orchestration telemetry from `lem-workflow`
 - System health from service health endpoints and observability feeds

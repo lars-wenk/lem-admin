@@ -25,7 +25,7 @@ export default async function HomePage() {
         <PageHeader
           kicker="Executive dashboard"
           title="Platform governance, health, and risk in one control surface"
-          description="This landing view gives internal operators a single answer to platform health, adoption, AI quality, cost, retrieval reliability, and operational risk across lem-app, lem-api, lem-thinking, lem-workflow, lem-platform, and lem-collab."
+          description="This landing view gives internal operators a single answer to platform health, adoption, AI quality, cost, retrieval reliability, and operational risk across lem-app, lem-api, lem-thinking, lem-workflow, and lem-collab."
         />
         <MetricGrid metrics={overview.metrics} />
         <div className="grid grid--2">

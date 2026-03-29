@@ -1,6 +1,6 @@
 # lem-admin
 
-`lem-admin` is the internal control tower for the LEM ecosystem. It provides governance, observability, operational tooling, and configuration management across `lem-app`, `lem-api`, `lem-thinking`, `lem-workflow`, `lem-platform`, and `lem-collab`.
+`lem-admin` is the internal control tower for the LEM ecosystem. It provides governance, observability, operational tooling, and configuration management across `lem-app`, `lem-api`, `lem-thinking`, `lem-workflow`, and `lem-collab`.
 
 ## Stack
 
@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` and provide the Keycloak and service integration values. The app supports a mock data mode through `LEMSVC_MOCK_MODE=true` so the shell can render before live integrations exist.
+Copy `.env.example` to `.env.local` and provide the Keycloak and direct service integration values. The app supports a mock data mode through `LEMSVC_MOCK_MODE=true` so the shell can render before live integrations exist.
 
 ## Keycloak and RBAC
 
@@ -64,6 +64,7 @@ Notes:
 - The container listens on port `3000`
 - The default healthcheck targets `/login`
 - The compose file joins the shared `lem-internal` network by default
+- `lem-admin` does not require `lem-platform` as a runtime dependency in the current deployment model
 - If you terminate TLS at a reverse proxy, keep `NEXTAUTH_URL` on the public HTTPS URL
 
 See [docs/architecture/admin-platform-architecture.md](/Users/Q460346/Documents/Projects/ideas/lem-admin/docs/architecture/admin-platform-architecture.md) for the implementation blueprint and [docs/architecture/admin-domain-model.md](/Users/Q460346/Documents/Projects/ideas/lem-admin/docs/architecture/admin-domain-model.md) for the core admin entities.

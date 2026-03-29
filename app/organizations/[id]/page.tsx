@@ -95,7 +95,7 @@ export default async function OrganizationDetailPage({ params }: { params: Promi
               <div className="list-item" key={flag}>
                 <div>
                   <div className="list-item__title">{flag}</div>
-                  <div className="list-item__meta">Org-scoped configuration, provisioned through lem-platform</div>
+                  <div className="list-item__meta">Org-scoped configuration exposed directly from the active LEM service contracts</div>
                 </div>
                 <StatusPill label="active" tone="active" />
               </div>

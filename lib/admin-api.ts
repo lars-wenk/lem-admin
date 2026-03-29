@@ -26,10 +26,9 @@ import { mockOverview, mockOrganizations, mockUsers } from "@/lib/mock-data";
 
 type JsonRecord = Record<string, unknown>;
 
-type ServiceKey = "platform" | "api" | "thinking" | "workflow";
+type ServiceKey = "api" | "thinking" | "workflow";
 
 const serviceBaseUrls: Record<ServiceKey, string | undefined> = {
-  platform: process.env.LEMSVC_PLATFORM_BASE_URL,
   api: process.env.LEMSVC_API_BASE_URL,
   thinking: process.env.LEMSVC_THINKING_BASE_URL,
   workflow: process.env.LEMSVC_WORKFLOW_BASE_URL
@@ -140,20 +139,6 @@ async function fetchServicePath(service: ServiceKey, path: string, accessToken: 
   }
 
   return response.json().catch(() => null);
-}
-
-async function fetchFirstAvailable(
-  candidates: Array<{ service: ServiceKey; path: string }>,
-  accessToken: string | null
-): Promise<unknown | null> {
-  for (const candidate of candidates) {
-    const payload = await fetchServicePath(candidate.service, candidate.path, accessToken);
-    if (payload) {
-      return payload;
-    }
-  }
-
-  return null;
 }
 
 function normalizeOrganization(record: unknown): OrganizationRecord | null {
